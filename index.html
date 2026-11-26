@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Erastuse;  — Cooking Hobby</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- SECTION 1: Header & Hero -->
+  <header class="topbar">
+    <div class="wrap nav">
+      <a href="#top" class="logo">🍳 Erastuse; </a>
+      <nav>
+        <a href="#recipes">Recipes</a>
+        <a href="#tools">Timer &amp; Prep</a>
+        <a href="#add-recipe">Add Recipe</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section id="top" class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="tag">Erastuse;  — Cooking Hobby Showcase</span>
+        <h1>Simple Ingredients, <em>Bold Flavors</em></h1>
+        <p>Home-cooked dishes, interactive serving scaling, a kitchen timer, and a live pantry list.</p>
+        <div class="btns">
+          <a href="#recipes" class="btn primary">Browse Recipes</a>
+          <a href="#tools" class="btn outline">Kitchen Tools</a>
+        </div>
+      </div>
+      <div class="box highlight">
+        <span class="tag">My Kitchen Style</span>
+        <h3>Spice ; Freshness</h3>
+        <p>Tasting as I cook, balancing heat and citrus, and keeping weeknight meals approachable.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: Recipe Gallery with Filter & Search -->
+  <section id="recipes" class="section">
+    <div class="wrap">
+      <h2>Favorite Recipes</h2>
+      <div class="controls">
+        <div id="filters" class="filters">
+          <button type="button" class="chip active" data-cat="All">All</button>
+          <button type="button" class="chip" data-cat="Mains">Mains</button>
+          <button type="button" class="chip" data-cat="Sides">Sides</button>
+          <button type="button" class="chip" data-cat="Breakfast">Breakfast</button>
+          <button type="button" class="chip" data-cat="Snacks">Snacks</button>
+        </div>
+        <input type="search" id="searchInput" placeholder="Search recipe or ingredient..." />
+      </div>
+      <div id="recipeGrid" class="grid"></div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: Kitchen Timer & Pantry Checklist -->
+  <section id="tools" class="section tint">
+    <div class="wrap two-col">
+      <div class="box">
+        <h3>Kitchen Timer</h3>
+        <div id="timerText" class="timer">10:00</div>
+        <div class="btns">
+          <button type="button" class="chip" data-min="5">5m</button>
+          <button type="button" class="chip" data-min="10">10m</button>
+          <button type="button" class="chip" data-min="15">15m</button>
+        </div>
+        <div class="btns" style="margin-top: 0.75rem;">
+          <button type="button" id="startBtn" class="btn primary">Start</button>
+          <button type="button" id="pauseBtn" class="btn outline">Pause</button>
+          <button type="button" id="resetBtn" class="btn outline">Reset</button>
+        </div>
+      </div>
+
+      <div class="box">
+        <h3>Pantry Checklist</h3>
+        <ul id="pantryList" class="checklist"></ul>
+        <form id="pantryForm" class="row-form">
+          <input type="text" id="pantryInput" placeholder="Add prep item..." required />
+          <button type="submit" class="btn primary">Add</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: Add Recipe Form -->
+  <section id="add-recipe" class="section">
+    <div class="wrap">
+      <h2>Add a Recipe</h2>
+      <form id="recipeForm" class="box form">
+        <div class="two-col">
+          <input type="text" id="titleInput" placeholder="Dish name (e.g., Garlic Pilau)" required />
+          <select id="catInput">
+            <option value="Mains">Mains</option>
+            <option value="Sides">Sides</option>
+            <option value="Breakfast">Breakfast</option>
+            <option value="Snacks">Snacks</option>
+          </select>
+        </div>
+        <input type="number" id="timeInput" min="1" value="25" placeholder="Minutes" required />
+        <input type="text" id="descInput" placeholder="Short description" required />
+        <input type="text" id="ingInput" placeholder="Ingredients (comma-separated, e.g. 2 cups rice, 3 garlic cloves)" required />
+        <textarea id="stepsInput" rows="3" placeholder="Steps (one per line)" required></textarea>
+        <button type="submit" class="btn primary">Add to Gallery</button>
+        <p id="formMsg" class="msg"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- SECTION 5: Call & WhatsApp Contact -->
+  <section id="contact" class="section tint">
+    <div class="wrap">
+      <h2>Call or Text Me</h2>
+      <p class="subtext">Have a question about a recipe or cooking tip? Reach out directly:</p>
+      <div class="contact-cards">
+        <div class="box">
+          <h3>WhatsApp</h3>
+          <p>0708714439</p>
+          <a
+            href="https://wa.me/254708714439?text=Hi!%20I%20checked%20out%20your%20cooking%20website."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn primary"
+          >Chat on WhatsApp</a>
+        </div>
+        <div class="box">
+          <h3>Mobile Call</h3>
+          <p>0140936601</p>
+          <a href="tel:+254140936601" class="btn outline">Call Mobile</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recipe Details Popup Modal -->
+  <div id="modal" class="modal">
+    <div class="modal-box">
+      <button type="button" id="closeModal" class="close">&times;</button>
+      <span id="mCat" class="tag"></span>
+      <h2 id="mTitle"></h2>
+      <p id="mDesc"></p>
+      <div class="scaler">
+        <span>Servings:</span>
+        <button type="button" id="minusServ">−</button>
+        <strong id="mServ">2</strong>
+        <button type="button" id="plusServ">+</button>
+      </div>
+      <h4>Ingredients</h4>
+      <ul id="mIng"></ul>
+      <h4>Steps</h4>
+      <ol id="mSteps"></ol>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="wrap">Erastuse; JavaScript</div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
